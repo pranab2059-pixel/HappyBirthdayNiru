@@ -206,7 +206,6 @@ sync(); setInterval(sync, 30000);
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) sync(); });
 
 // Daily clues (one new clue per Nepal day; she must come back every day)
-var CLUES = [
  var CLUES = [
   "🔍 Clue #1: यो gift तिमीले जीवनभर सम्झिन्छौ 💭 😈)",
   "यो gift बक्समा अटाउँदैन 📦\nतर Pranab ले बक्स त किनेकै छ 🎁 … वा किनेको छैन? 🤐",
@@ -223,7 +222,6 @@ var CLUES = [
   "यो gift तिम्रो लागि मात्र हो, अरू कसैको होइन 💝\n(अँ, Pranab को पनि अलिकति हो 😜)",
   "बाँकी छ केवल एक रात… 🌙\nआज रात राम्ररी सुत। रातभर guess गरिरह्यौ भने भोलि आँखा सुन्निन्छ 😴",
   "आज रात १२ बजे घडी हेर ⏰💖\nअनि सबै clue फेरि पढ, यसपटक सबै मिल्नेछ 🧩✨"
-];"
 ]; // the last 13 clues each reveal one letter of HAPPY BIRTHDAY. Add more lines at the TOP for earlier start days.
 var MSG = ["HAPPY","BIRTHDAY"];
 var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
