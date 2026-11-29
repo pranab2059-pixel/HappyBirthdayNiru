@@ -3,48 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e60073">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E">
 <title>Happy Birthday Niru 🎂</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
-:root{--bg1:#ffdde1;--bg2:#ee9ca7;--card:#ffffff;--ink:#4a0033;--sub:#6b3a58;--pink:#e60073;--pink2:#c40061;--soft:#fde2ec;--line:#f3b3cb;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f1d;--bg2:#4a1731;--card:#3a1a2b;--ink:#ffe4ee;--sub:#f5b6cd;--pink:#ff5c9a;--pink2:#ff7aae;--soft:#52213a;--line:#7a2a4d}}
-:root[data-theme="dark"]{--bg1:#2a0f1d;--bg2:#4a1731;--card:#3a1a2b;--ink:#ffe4ee;--sub:#f5b6cd;--pink:#ff5c9a;--pink2:#ff7aae;--soft:#52213a;--line:#7a2a4d}
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Roboto:wght@400;500;700&display=swap');
+:root{
+  --bg1:#ffdde1;--bg2:#ee9ca7;--bg3:#fbc2eb;
+  --card:rgba(255,255,255,.95);--ink:#4a0033;--sub:#6b3a58;
+  --pink:#e60073;--pink2:#c40061;--soft:#fde2ec;--line:#f3b3cb;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg1:#230b17;--bg2:#44142c;--bg3:#2e0f24;
+    --card:rgba(48,19,35,.95);--ink:#ffe4ee;--sub:#f5b6cd;
+    --pink:#ff5c9a;--pink2:#ff7aae;--soft:#52213a;--line:#7a2a4d
+  }
+}
+:root[data-theme="dark"]{
+  --bg1:#230b17;--bg2:#44142c;--bg3:#2e0f24;
+  --card:rgba(48,19,35,.95);--ink:#ffe4ee;--sub:#f5b6cd;
+  --pink:#ff5c9a;--pink2:#ff7aae;--soft:#52213a;--line:#7a2a4d
+}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Roboto',system-ui,sans-serif;color:var(--ink);text-align:center;background:linear-gradient(135deg,var(--bg1),var(--bg2));overflow-x:hidden}
-.card{position:relative;z-index:2;width:100%;max-width:600px;background:var(--card);border-radius:25px;padding:30px 25px;box-shadow:0 15px 40px rgba(0,0,0,.25);animation:fade 1s}
-h1{font-size:28px;margin:.2em 0 .3em;color:var(--pink)}
-p{font-size:18px;line-height:1.6;margin:.6em 0;color:var(--sub);white-space:pre-line}
-.big{font-size:3.4rem;margin:0}
-input{width:100%;padding:14px 16px;font:inherit;font-size:17px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);outline:none;margin-top:10px}
-input:focus{border-color:var(--pink)}
-button{margin:14px 6px 0;padding:15px 35px;border:0;border-radius:30px;background:var(--pink);color:#fff;font:inherit;font-size:16px;cursor:pointer;transition:.3s}
-button:hover{background:var(--pink2)}
-button.no{background:#6b7280}
+body{
+  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:18px;
+  font-family:'Roboto',system-ui,sans-serif;color:var(--ink);text-align:center;
+  background:linear-gradient(-45deg,var(--bg1),var(--bg2),var(--bg3),var(--bg1));
+  background-size:300% 300%;animation:aurora 16s ease infinite;overflow-x:hidden
+}
+@keyframes aurora{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.card{
+  position:relative;z-index:2;width:100%;max-width:600px;background:var(--card);
+  backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.35);
+  border-radius:26px;padding:24px 22px 30px;box-shadow:0 18px 48px rgba(0,0,0,.24);animation:fade .9s ease
+}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-size:12px;color:var(--sub)}
+.pill{margin:0;padding:6px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;box-shadow:none;transition:.2s}
+.pill:hover{background:var(--pink);color:#fff;transform:none;box-shadow:none}
+
+/* Polaroid Couple Photo Frame */
+.polaroid{
+  display:inline-block;background:#fff;padding:10px 10px 14px;border-radius:16px;
+  box-shadow:0 10px 26px rgba(230,0,115,.18);border:1px solid var(--line);
+  margin:6px auto 12px;transform:rotate(-1.5deg);transition:transform .35s ease;max-width:250px
+}
+.polaroid:hover{transform:rotate(0deg) scale(1.03)}
+.polaroid img{display:block;width:100%;max-height:230px;object-fit:cover;border-radius:10px}
+.polaroid span{display:block;margin-top:8px;font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:14px;color:#4a0033}
+
+h1{font-family:'Playfair Display',Georgia,serif;font-size:29px;margin:.2em 0 .3em;color:var(--pink);letter-spacing:.2px}
+p{font-size:17.5px;line-height:1.6;margin:.6em 0;color:var(--sub);white-space:pre-line}
+.big{font-size:3.4rem;margin:0;filter:drop-shadow(0 6px 12px rgba(230,0,115,.22))}
+input{width:100%;padding:14px 16px;font:inherit;font-size:16.5px;border-radius:14px;border:2px solid var(--line);background:transparent;color:var(--ink);outline:none;margin-top:10px;transition:.2s}
+input:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(230,0,115,.12)}
+button{margin:14px 6px 0;padding:14px 32px;border:0;border-radius:30px;background:linear-gradient(135deg,var(--pink),var(--pink2));color:#fff;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 6px 18px rgba(230,0,115,.28);transition:.25s}
+button:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(230,0,115,.38)}
+button:disabled{opacity:.5;cursor:default;transform:none}
+button.no{background:#6b7280;box-shadow:none}
 .row{min-height:90px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
-.hidden{display:none}
-.wish{font-style:italic;color:var(--ink);background:var(--soft);border-radius:12px;padding:8px 14px;display:inline-block}
+.hidden{display:none!important}
+.wish{font-style:italic;color:var(--ink);background:var(--soft);border:1px dashed var(--pink);border-radius:12px;padding:8px 14px;display:inline-block}
+#egg{font-style:italic;color:var(--ink);background:var(--soft);border:1px solid var(--pink);border-radius:12px;padding:10px 14px;font-size:15.5px;animation:fade .5s}
 .count{display:flex;gap:10px;justify-content:center;margin:16px 0}
-.count div{background:var(--soft);border-radius:14px;padding:10px 12px;min-width:66px}
+.count div{background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:10px 12px;min-width:66px}
 .count b{display:block;font-size:1.5rem;color:var(--pink)}
-.count span{font-size:.75rem;color:var(--sub)}
+.count span{font-size:.72rem;text-transform:uppercase;letter-spacing:.7px;color:var(--sub)}
 .bar{height:16px;background:var(--soft);border-radius:20px;overflow:hidden;margin:18px 0 6px}
-.bar i{display:block;height:100%;width:0;background:var(--pink);border-radius:20px;transition:width 3.4s linear}
-.flame{font-size:3.4rem;cursor:pointer;display:inline-block;animation:flick 1s ease-in-out infinite;user-select:none}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),#fb7185);border-radius:20px;transition:width 3.4s linear}
+.flame{font-size:3.6rem;cursor:pointer;display:inline-block;animation:flick 1s ease-in-out infinite;user-select:none;transition:transform .2s}
+.flame:hover{transform:scale(1.15)}
 @keyframes flick{50%{transform:scale(1.12) rotate(4deg)}}
-.pass{border:2px dashed var(--pink);border-radius:18px;padding:14px;margin:16px 0;background:var(--soft);text-align:left}
-.pass .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:var(--sub);font-weight:700}
+.pass{border:2px dashed var(--pink);border-radius:18px;padding:15px;margin:16px 0;background:var(--soft);text-align:left;box-shadow:0 8px 24px rgba(230,0,115,.12)}
+.pass .top{display:flex;justify-content:space-between;font-size:12px;letter-spacing:2px;color:var(--pink);font-weight:700}
 .pass .name{font-size:22px;font-weight:700;color:var(--ink);margin:6px 0}
-.scratch{position:relative;border-radius:12px;overflow:hidden;margin-top:8px;touch-action:none}
-.scratch .under{padding:14px;text-align:center;background:var(--card);color:var(--ink)}
+.bc{height:34px;margin-top:10px;opacity:.75;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 5px,var(--ink) 5px 6px,transparent 6px 9px,var(--ink) 9px 12px,transparent 12px 14px)}
+.scratch{position:relative;border-radius:12px;overflow:hidden;margin-top:8px;touch-action:none;border:1px solid var(--line)}
+.scratch .under{padding:15px;text-align:center;background:var(--card);color:var(--ink)}
 .scratch .under b{font-size:26px;color:var(--pink);display:block}
 .scratch canvas{position:absolute;inset:0;width:100%;height:100%;z-index:3;touch-action:none;cursor:pointer}
 .game{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
 .game h2{font-size:20px;margin:0 0 4px;color:var(--ink)}
-.game .row2{display:flex;gap:8px;align-items:center;justify-content:center}
-.game .row2 input{margin-top:0}
-.game .row2 button{margin:0;padding:14px 20px;white-space:nowrap}
+.row2{display:flex;gap:8px;align-items:center;justify-content:center}
+.row2 input{margin-top:0}
+.row2 button{margin:0;padding:14px 20px;white-space:nowrap}
 .meter{position:relative;height:14px;border-radius:20px;margin:16px 4px 6px;background:linear-gradient(90deg,#60a5fa,#fde047,#f97316,#ef4444)}
 .meter i{position:absolute;top:-6px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--card);border:3px solid var(--pink);transition:left .6s cubic-bezier(.3,1.6,.5,1)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
@@ -54,40 +100,70 @@ button.no{background:#6b7280}
 .mlab{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:0 4px}
 .clues{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line)}
 .clues h2{font-size:20px;margin:0 0 6px;color:var(--ink)}
-.slots{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.slots{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .slots .w{display:flex;gap:4px}
-.slots b{width:24px;border-bottom:3px solid var(--pink);font-size:21px;color:var(--ink);padding-bottom:2px}
-.cbox{background:var(--soft);border-radius:14px;padding:14px;min-height:3.6em;font-size:17px;color:var(--ink);line-height:1.5;margin:10px 0}
-.tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:8px}
-.tile{font-size:11px;line-height:1.3;padding:6px 2px;border-radius:10px;background:var(--soft);color:var(--sub);cursor:pointer;user-select:none}
+.slots b{width:24px;border-bottom:3px solid var(--pink);font-size:21px;color:var(--ink);padding-bottom:2px;transition:transform .3s}
+.slots b.pop{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.3);color:var(--pink)}100%{transform:scale(1)}}
+.cbox{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:3.6em;font-size:17px;color:var(--ink);line-height:1.5;margin:10px 0;white-space:pre-line}
+.mem img{max-width:100%;border-radius:14px;margin-top:8px;box-shadow:0 6px 18px rgba(0,0,0,.15)}
+.mem div{font-size:14px;color:var(--sub);margin-top:4px}
+#rid{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+#rid p{font-size:16px;margin:.3em 0;color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+@media (min-width:480px){.tiles{grid-template-columns:repeat(7,1fr)}}
+.tile{font-size:11px;line-height:1.3;padding:6px 2px;border-radius:10px;background:var(--soft);color:var(--sub);cursor:pointer;user-select:none;transition:transform .15s}
+.tile:hover{transform:translateY(-2px)}
 .tile.today{border:2px solid var(--pink);color:var(--ink);font-weight:700;animation:glow 1.6s ease-in-out infinite}
+.tile.sel{outline:2px solid var(--ink)}
 .tile.lock{opacity:.5}
 @keyframes glow{50%{box-shadow:0 0 12px var(--pink)}}
 .pulse b{color:#ef4444;animation:pls 1s infinite}
 @keyframes pls{50%{transform:scale(1.15)}}
+#hg{width:100%;max-width:320px;background:var(--soft);border:1px solid var(--line);border-radius:16px;touch-action:none;margin-top:8px;cursor:ew-resize}
+#hs{white-space:pre-line}
+#vm{width:100%;border-radius:14px;margin-top:10px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:9;touch-action:none}
-.float{position:fixed;bottom:-60px;font-size:30px;z-index:1;animation:up linear infinite;opacity:.8;user-select:none;pointer-events:none}
+.float{position:fixed;bottom:-60px;font-size:28px;z-index:1;animation:up linear infinite;opacity:.82;user-select:none;cursor:pointer}
 @keyframes up{to{transform:translateY(-120vh) rotate(360deg)}}
-@keyframes fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 <canvas id="fx"></canvas>
 <div class="card">
+  <div class="topbar">
+    <span id="greet" style="font-weight:500"></span>
+    <button class="pill" id="bgmbtn" type="button">🎵 Music: Tap to Play</button>
+  </div>
 
   <div id="locked">
-    <p class="big">🎁</p>
+    <p class="big" id="gift" style="cursor:pointer;user-select:none">🎁</p>
     <h1>केही special तिमीलाई पर्खिरहेको छ…</h1>
+
+    <!-- Couple Polaroid Photo Frame (automatically shows once you upload us.jpeg to your repo!) -->
+    <div class="polaroid hidden" id="pframe1">
+      <img id="pimg1" alt="Pranab & Niru">
+      <span id="pcap1"></span>
+    </div>
+
     <p>मंसिर २८ को बिहान १२ बजे (नेपाली समय) मा खुल्छ।
 Peek गर्नु हुँदैन! 😘</p>
+    <p id="egg" class="hidden"></p>
     <div class="count" id="count"></div>
     <p id="lastday" class="hidden" style="color:#ef4444;font-weight:700;font-size:16px;margin:0">⏰ अन्तिम २४ घण्टा… 🫣</p>
-    <div class="clues">
+    <div class="clues" id="clues">
       <h2>🔍 रोजको Clue</h2>
       <p id="cstreak" style="font-size:13px;margin:0 0 4px"></p>
-      <p style="font-size:14px;margin:4px 0">🔐 Secret message (रोज एक अक्षर खुल्छ)</p>
+      <p id="sprog" style="font-size:14px;margin:4px 0">🔐 Secret message (riddle मिलाउँदै रोज एक अक्षर खुल्छ)</p>
       <div class="slots" id="slots"></div>
       <div class="cbox" id="cbox"></div>
+      <div class="mem" id="mem"></div>
+      <div id="rid" class="hidden">
+        <p id="rq"></p>
+        <div class="row2" id="rrow"><input id="ra" type="text" maxlength="40" placeholder="जवाफ…" autocomplete="off"><button id="rb">Check</button></div>
+        <p id="rm" style="font-size:14px;min-height:1.4em"></p>
+      </div>
       <div class="tiles" id="tiles"></div>
     </div>
     <div class="game">
@@ -100,11 +176,23 @@ Peek गर्नु हुँदैन! 😘</p>
       <p id="gcnt" style="font-size:12px;margin:0"></p>
       <div class="chips" id="ghist"></div>
     </div>
+    <div class="game">
+      <h2>💖 Heart पक्रौं (२० सेकेन्ड)</h2>
+      <p style="font-size:14px;margin:.2em 0">💖 (+1) र 💝 (+3) पक्र, 💔 (-2) जोगाऊ।
+<b>२५+ score</b> ल्यायौ भने <b>भोलिको clue (1 day sneak peek!)</b> खुल्छ 🔓✨</p>
+      <canvas id="hg" width="320" height="210"></canvas>
+      <p id="hs" style="font-size:14px;margin:.3em 0"></p>
+      <button id="hstart" style="margin-top:4px">Start ▶</button>
+    </div>
   </div>
 
   <div id="s1" class="hidden">
     <p class="big">🎂</p>
     <h1 id="hb">Happy Birthday, Niru!</h1>
+    <div class="polaroid hidden" id="pframe2">
+      <img id="pimg2" alt="Pranab & Niru">
+      <span id="pcap2"></span>
+    </div>
     <div id="candle">
       <p>आज तिम्रो दिन हो 💖
 मैनबत्ती फुक्न तल थिच, अनि wish गर।</p>
@@ -140,49 +228,159 @@ Peek गर्नु हुँदैन! 😘</p>
     <p id="taunt" style="min-height:1.5em;font-size:15px"></p>
   </div>
 
-  <div id="s3" class="hidden">
-    <p class="big">🎉</p>
-    <h1>Wish granted! 💖</h1>
-    <p style="font-size:16px">Pranab त आयो नै… तर gift यतिमै सकिँदैन।
-तिम्रो boarding pass तयार छ। Scratch गर!</p>
-    <div class="pass">
-      <div class="top"><span>BOARDING PASS</span><span>✈</span></div>
-      <div class="name" id="pname">NIRU</div>
-      <div style="font-size:13px;color:var(--sub)">FROM: NEPAL 🇳🇵 &nbsp; TO: ???</div>
-      <div class="scratch" id="scratch">
-        <div class="under"><b>VIETNAM 🇻🇳</b><span style="font-size:14px">25 December · Seat: Pranab ko छेउमा 😘</span></div>
-        <canvas id="sc"></canvas>
-      </div>
-    </div>
-    <p id="after" class="hidden">बाँकी कुरा म आफैँ भन्छु… 😘
-Happy Birthday Niru! 💕</p>
-  </div>
+  <div id="s3" class="hidden"></div>
 
 </div>
 
 <script>
 var HER_NAME = "Niru";
+// Upload your couple photo to the same GitHub folder as index.html and set its filename here (e.g. "us.jpg"):
+var OUR_PHOTO = "us.jpeg";
+var PHOTO_CAPTION = "My favorite view in the world 💖";
+
 // Opens at 00:00 on Mangsir 28, 2083 BS = 14 Dec 2026, Nepal time (UTC+5:45) = 13 Dec 2026 18:15 UTC.
-// Uses an absolute moment, so it works the same on any device or time zone.
 var UNLOCK = Date.UTC(2026, 11, 13, 18, 15, 0);
-// Add #preview to the link to bypass the lock for testing.
-// Add #test-5 (any number) to simulate 5 days left and see that day's clue.
+// Flight countdown shown after the reveal (25 Dec 00:00 Nepal time).
+var DEPART = Date.UTC(2026, 11, 24, 18, 15, 0);
+// Optional custom audio/video files in the same repo folder. Leave "" to use the built-in romantic piano & Happy Birthday music box!
+var VOICE = "";   // e.g. "message.mp4" or "message.mp3": plays after the scratch card
+var MUSIC = "";   // e.g. "song.mp3": overrides built-in background music if provided
+// Memory lane: clue number (0 = first day) -> [photo file, caption]. Example: 3:["photos/1.jpg","Remember this day? 🥰"]
+var MEM = {};
+var LINES = ["बाँकी कुरा म आफैँ भन्छु… 😘","तिमीसँग बिताउने हरेक दिन मेरो सबैभन्दा राम्रो gift हो 💖","Happy Birthday Niru! 💕"];
+
+// Add #reset to your URL anytime to clear your local test progress
+if (location.hash === "#reset"){
+  try {
+    localStorage.removeItem("niru_solved");
+    localStorage.removeItem("niru_seen");
+    localStorage.removeItem("niru_hi");
+    localStorage.removeItem("niru_bonus_day");
+  } catch (e) {}
+  history.replaceState(null, "", location.pathname + location.search);
+}
 
 var $ = function(id){ return document.getElementById(id); };
 var ALL = ["locked","s1","send","s2","s3"];
 function show(id){ ALL.forEach(function(x){ $(x).classList.toggle("hidden", x !== id); }); }
-if (HER_NAME){ $("hb").textContent = "Happy Birthday, " + HER_NAME + "!"; $("pname").textContent = HER_NAME.toUpperCase(); }
+if (HER_NAME){ $("hb").textContent = "Happy Birthday, " + HER_NAME + "!"; }
 
+// Load Couple Polaroid Photo gracefully if OUR_PHOTO exists in your repo
+if (OUR_PHOTO){
+  [["pframe1","pimg1","pcap1"],["pframe2","pimg2","pcap2"]].forEach(function(ids){
+    var img = $(ids[1]);
+    img.onload = function(){ $(ids[0]).classList.remove("hidden"); $(ids[2]).textContent = PHOTO_CAPTION; };
+    img.onerror = function(){ $(ids[0]).remove(); };
+    img.src = OUR_PHOTO;
+  });
+}
+
+// =========================================================================
+// BUILT-IN ROMANTIC MUSIC BOX & "HAPPY BIRTHDAY" MELODY (Zero MP3 required!)
+// =========================================================================
+var bgmOn = false, actx = null, bgmTimer = null, noteStep = 0, birthdayMode = false;
+var mp3Music = MUSIC ? new Audio(MUSIC) : null;
+if (mp3Music) mp3Music.loop = true;
+
+// Soft romantic arpeggio notes (C major / Am / F / G music box)
+var ROMANTIC_NOTES = [
+  [523.25,0.45],[659.25,0.45],[783.99,0.45],[1046.50,0.75],[783.99,0.45],[659.25,0.45],
+  [440.00,0.45],[523.25,0.45],[659.25,0.45],[880.00,0.75],[659.25,0.45],[523.25,0.45],
+  [349.23,0.45],[440.00,0.45],[523.25,0.45],[698.46,0.75],[523.25,0.45],[440.00,0.45],
+  [392.00,0.45],[493.88,0.45],[587.33,0.45],[783.99,0.90],[587.33,0.45],[493.88,0.45]
+];
+// Full "Happy Birthday to You" melody [frequency, duration in seconds]
+var HBD_NOTES = [
+  [392.00,0.32],[392.00,0.22],[440.00,0.55],[392.00,0.55],[523.25,0.55],[493.88,1.05],
+  [392.00,0.32],[392.00,0.22],[440.00,0.55],[392.00,0.55],[587.33,0.55],[523.25,1.05],
+  [392.00,0.32],[392.00,0.22],[783.99,0.55],[659.25,0.55],[523.25,0.55],[493.88,0.55],[440.00,0.95],
+  [698.46,0.32],[698.46,0.22],[659.25,0.55],[523.25,0.55],[587.33,0.55],[523.25,1.15]
+];
+
+function playMusicBoxNote(freq, dur, vol){
+  if (!bgmOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    var now = actx.currentTime;
+    var o1 = actx.createOscillator(), o2 = actx.createOscillator(), g = actx.createGain();
+    o1.type = "sine"; o1.frequency.value = freq;
+    o2.type = "triangle"; o2.frequency.value = freq * 2; // warm music-box overtone
+    var g2 = actx.createGain(); g2.gain.value = 0.18;
+    o2.connect(g2); g2.connect(g); o1.connect(g); g.connect(actx.destination);
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(vol || 0.055, now + 0.025);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + dur * 1.4);
+    o1.start(now); o2.start(now);
+    o1.stop(now + dur * 1.45); o2.stop(now + dur * 1.45);
+  } catch (e) {}
+}
+
+function scheduleNextBgm(){
+  if (!bgmOn || mp3Music) return;
+  var seq = birthdayMode ? HBD_NOTES : ROMANTIC_NOTES;
+  var item = seq[noteStep % seq.length];
+  noteStep++;
+  playMusicBoxNote(item[0], item[1], birthdayMode ? 0.075 : 0.048);
+  bgmTimer = setTimeout(scheduleNextBgm, item[1] * 1000 + 60);
+}
+
+function startBgm(asBirthday){
+  if (asBirthday && !birthdayMode){ birthdayMode = true; noteStep = 0; }
+  if (bgmOn) return;
+  bgmOn = true;
+  $("bgmbtn").textContent = birthdayMode ? "🎂 Happy Birthday: ON" : "🎵 Romantic Music: ON";
+  if (mp3Music){ mp3Music.play().catch(function(){}); }
+  else { clearTimeout(bgmTimer); scheduleNextBgm(); }
+}
+
+function toggleBgm(){
+  if (bgmOn){
+    bgmOn = false;
+    clearTimeout(bgmTimer);
+    if (mp3Music) mp3Music.pause();
+    $("bgmbtn").textContent = "🔇 Music: OFF";
+  } else {
+    startBgm(birthdayMode);
+  }
+}
+$("bgmbtn").onclick = toggleBgm;
+
+// Auto-start gentle romantic background music on her very first tap anywhere on the page
+document.addEventListener("pointerdown", function autoStart(){
+  if (!bgmOn) startBgm(birthdayMode);
+  document.removeEventListener("pointerdown", autoStart);
+}, {once:true});
+
+function beep(freq, dur, delay){
+  if (!bgmOn) return;
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    var o = actx.createOscillator(), g = actx.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    var t = actx.currentTime + (delay || 0);
+    g.gain.setValueAtTime(0.001, t);
+    g.gain.exponentialRampToValueAtTime(0.06, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(t); o.stop(t + dur + 0.02);
+  } catch (e) {}
+}
+function chimeWin(){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ beep(f, 0.24, i * 0.08); }); }
+
+// Interactive floating hearts (tap any floating heart for mini sparkles)
 ["💖","🎈","✨","💖","🎂","💫","🎈"].forEach(function(e,i){
   var d = document.createElement("div"); d.className = "float"; d.textContent = e;
   d.style.left = (8 + i * 13) + "%"; d.style.animationDuration = (9 + i * 2) + "s"; d.style.animationDelay = (-i * 2) + "s";
+  d.onclick = function(){ beep(784 + i * 35, 0.1); confetti(16); };
   document.body.appendChild(d);
 });
 
 // Trusted clock: time comes from the web server, not her phone's clock.
-// performance.now() is monotonic, so changing the phone's date/time cannot move it.
 var synced = false, failN = 0, serverBase = 0, perfBase = 0;
 function sync(){
+  if (location.protocol === "file:"){ failN = 3; return; }
   var t0 = performance.now();
   fetch(location.href.split("#")[0], {method: "HEAD", cache: "no-store"}).then(function(r){
     var d = r.headers.get("Date"), t = d ? Date.parse(d) : NaN;
@@ -190,13 +388,13 @@ function sync(){
     t += (parseInt(r.headers.get("Age") || "0", 10) || 0) * 1000;
     var t1 = performance.now();
     serverBase = t + (t1 - t0) / 2; perfBase = t1; synced = true; failN = 0;
+    tick();
   }).catch(function(){
     failN++;
-    if (!synced) setTimeout(sync, 3000);
+    if (failN >= 3) tick();
+    else if (!synced) setTimeout(sync, 1200);
   });
 }
-// Returns the current time in ms, or null while still checking the server.
-// Falls back to the phone's clock only if the server can't be reached 3 times in a row.
 function clockNow(){
   if (synced) return serverBase + (performance.now() - perfBase);
   if (failN >= 3 || /^#test-/.test(location.hash)) return Date.now();
@@ -205,9 +403,9 @@ function clockNow(){
 sync(); setInterval(sync, 30000);
 document.addEventListener("visibilitychange", function(){ if (!document.hidden) sync(); });
 
-// Daily clues (one new clue per Nepal day; she must come back every day)
- var CLUES = [
-  "🔍 Clue #1: यो gift तिमीले जीवनभर सम्झिन्छौ 💭 😈)",
+// Daily clues (one new clue per Nepal day). Clue 3 onward each has a riddle that unlocks one letter.
+var CLUES = [
+  "🔍 Clue #1: यो gift तिमीले जीवनभर सम्झिन्छौ 💭\n(अनि हो, यो clue सत्य हो… वा होइन? 😈)",
   "यो gift बक्समा अटाउँदैन 📦\nतर Pranab ले बक्स त किनेकै छ 🎁 … वा किनेको छैन? 🤐",
   "यो gift तिमीले कहिल्यै माग्नुपरेको थिएन 💭 तर Pranab ले तिम्रो मन पढिसकेको थियो। 🕵️",
   "यो खान मिल्छ? 🍰 होइन। लगाउन मिल्छ? 👗 होइन। चलाउन मिल्छ? 📱 होइन।\nअब सोच्दै बस 🤔",
@@ -222,16 +420,33 @@ document.addEventListener("visibilitychange", function(){ if (!document.hidden) 
   "यो gift तिम्रो लागि मात्र हो, अरू कसैको होइन 💝\n(अँ, Pranab को पनि अलिकति हो 😜)",
   "बाँकी छ केवल एक रात… 🌙\nआज रात राम्ररी सुत। रातभर guess गरिरह्यौ भने भोलि आँखा सुन्निन्छ 😴",
   "आज रात १२ बजे घडी हेर ⏰💖\nअनि सबै clue फेरि पढ, यसपटक सबै मिल्नेछ 🧩✨"
-]; // the last 13 clues each reveal one letter of HAPPY BIRTHDAY. Add more lines at the TOP for earlier start days.
-var MSG = ["HAPPY","BIRTHDAY"];
+];
+// Riddles: [question, [hashed accepted answers], hint]. Answers are hashed so view-source doesn't reveal them.
+var RID = [["हात छ तर ताली बजाउँदैन, अंक छ तर गणित गर्दैन। के हो? 🕰️", ["38cqm4", "2uldty", "2uldzk", "2xbqr1", "35oxe4"], "समय बताउँछ ⏰"], ["What has to be broken before you can use it? 🥚", ["375crk", "yisn83", "12kswlt", "yivkq7"], "नाश्तामा खाइन्छ 🍳"], ["What gets wetter the more it dries? 🧖", ["314khs", "14qc5ld", "re2q8o"], "नुहाएपछि चाहिन्छ 🚿"], ["I have keys but no locks, space but no room. What am I? ⌨️", ["29bu5k", "dwgzdg", "a981gd"], "Typing गर्दा चलाइन्छ 💻"], ["What can you catch but never throw? 🤧", ["yj0601", "zitlxu", "1ttcg8q", "37h4ks", "xzd1r6"], "चिसोमा लाग्छ 🥶"], ["तिमी जता गए पनि पछ्याउँछ, तर कहिल्यै छुन सकिँदैन। के हो?", ["zmlilt", "pljbj3", "2xf27r", "zyhl0j", "1e4bdyo"], "घाममा देखिन्छ ☀️"], ["What has many teeth but can't bite? 🪮", ["yj05ty", "7xgi0u", "f75np5", "ulllo7"], "कपाल मिलाउन 💇"], ["What goes up but never comes down? 🎈", ["375fxi", "zm58d1", "yj50sq", "yj50we"], "हरेक birthday मा बढ्छ 🎂"], ["I speak without a mouth and hear without ears. What am I? 🏔️", ["yisk9w", "rmrcw1", "145itgm", "yisqlo"], "पहाडमा चिच्याउँदा आउँछ ⛰️"], ["The more you take, the more you leave behind. What? 👣", ["alxbcm", "b30j6t", "384abo", "zvtnlm", "33r88g"], "हिँड्दा बन्छ 🚶"], ["What has one eye but cannot see? 🪡", ["rips86", "zlt9om", "yjcirt"], "धागो छिराइन्छ 🧵"], ["What is always coming but never arrives? 🌅", ["1ilfg78", "zigc26", "2wqrlx", "ozf958"], "आज होइन… 😏"], ["अन्तिम riddle! 🎂 Birthday मा कहिल्यै नछुटाउने मीठो खाने कुरा के हो?", ["yj018p", "38cgqq", "375rfk"], "मैनबत्ती यसमै हुन्छ 🕯️"]];
+var WR = ["हैन 😜 फेरि try गर","Universe हाँस्दै छ 🙃","नजिक… वा टाढा? 🤔","Pranab लाई जवाफ थाहा छ, तर भन्दैन 🤐"];
+var MSG = ["HAPPY","BIRTHDAY"], LET = MSG.join("").split("");
 var MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function norm(s){
+  return s.toLowerCase().trim()
+    .replace(/^(a|an|the|my|your)\s+/i, "")
+    .replace(/[\s.,!?'"।\-]/g, "");
+}
+function hh(s){ var h = 5381; for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+var SOLV = []; try { SOLV = JSON.parse(localStorage.getItem("niru_solved") || "[]"); } catch (e) {}
+function saveSolved(){ try { localStorage.setItem("niru_solved", JSON.stringify(SOLV)); } catch (e) {} }
+var TRY = {}, sel = -1, sessionBonus = false;
 function npDay(ms){ return Math.floor((ms + 20700000) / 86400000); } // Nepal = UTC+5:45
 var UNLOCK_DAY = npDay(UNLOCK);
-function getDaysLeft(){ var m = /^#test-(\d+)$/.exec(location.hash); return m ? parseInt(m[1], 10) : UNLOCK_DAY - npDay(clockNow()); }
+function getDaysLeft(){
+  var m = /^#test-(\d+)$/.exec(location.hash);
+  if (m) return parseInt(m[1], 10);
+  var now = clockNow();
+  return now === null ? NaN : UNLOCK_DAY - npDay(now);
+}
 var tw = null, lastIdx = null;
 function typeText(t){
   var el = $("cbox"), ch = Array.from(t), i = 0; clearInterval(tw); el.textContent = "";
-  tw = setInterval(function(){ i++; el.textContent = ch.slice(0, i).join(""); if (i >= ch.length) clearInterval(tw); }, 35);
+  tw = setInterval(function(){ i++; el.textContent = ch.slice(0, i).join(""); if (i >= ch.length) clearInterval(tw); }, 32);
 }
 function seenStreak(day){
   try {
@@ -240,12 +455,64 @@ function seenStreak(day){
     var n = 0; while (a.indexOf(day - n) > -1) n++; return n;
   } catch (e) { return 0; }
 }
-function renderClues(){
-  var N = CLUES.length, idx = Math.min(N - getDaysLeft(), N - 1);
-  if (idx === lastIdx) return; lastIdx = idx;
-  var shown = Math.max(0, idx - 1), k = 0, sh = "";
-  MSG.forEach(function(w){ sh += '<span class="w">'; w.split("").forEach(function(c){ sh += "<b>" + (k < shown ? c : "&nbsp;") + "</b>"; k++; }); sh += "</span>"; });
+function drawSlots(justUnlocked){
+  var k = 0, sh = "";
+  MSG.forEach(function(w){
+    sh += '<span class="w">';
+    w.split("").forEach(function(c){
+      var unlocked = SOLV.indexOf(k) > -1;
+      sh += '<b class="' + (k === justUnlocked ? "pop" : "") + '">' + (unlocked ? c : "&nbsp;") + "</b>";
+      k++;
+    });
+    sh += "</span>";
+  });
   $("slots").innerHTML = sh;
+  $("sprog").textContent = SOLV.length >= LET.length
+    ? "🎉 बधाई छ! सबै १३ अक्षर खुल्यो: HAPPY BIRTHDAY!"
+    : "🔐 Secret message (" + SOLV.length + "/" + LET.length + " अक्षर खुल्यो)";
+}
+function showMem(i){
+  var e = $("mem"), m = MEM[i]; e.innerHTML = ""; if (!m) return;
+  var im = new Image(); im.src = m[0]; im.onerror = function(){ im.remove(); }; e.appendChild(im);
+  var c = document.createElement("div"); c.textContent = m[1] || ""; e.appendChild(c);
+}
+function highlightTile(i){
+  Array.prototype.forEach.call($("tiles").children, function(el){
+    el.classList.toggle("sel", +el.getAttribute("data-i") === i);
+  });
+}
+function showClue(i){
+  sel = i; highlightTile(i); typeText(CLUES[i]); showMem(i);
+  var k = i - 2, r = $("rid");
+  if (k < 0 || k >= RID.length){ r.classList.add("hidden"); return; }
+  r.classList.remove("hidden"); $("rm").textContent = ""; $("ra").value = "";
+  if (SOLV.indexOf(k) > -1){ $("rq").textContent = "✅ यो riddle मिल्यो! अक्षर: " + LET[k]; $("rrow").classList.add("hidden"); }
+  else { $("rq").textContent = "🧩 Riddle (अक्षर #" + (k + 1) + " खोल्न): " + RID[k][0]; $("rrow").classList.remove("hidden"); }
+}
+function checkRid(){
+  var k = sel - 2; if (k < 0 || k >= RID.length || SOLV.indexOf(k) > -1) return;
+  var v = norm($("ra").value); if (!v) return;
+  if (RID[k][1].indexOf(hh(v)) > -1){
+    SOLV.push(k); saveSolved(); drawSlots(k); chimeWin();
+    confetti(SOLV.length >= LET.length ? 160 : 55);
+    $("rq").textContent = "🎉 सही! अक्षर: " + LET[k]; $("rrow").classList.add("hidden"); $("rm").textContent = "";
+  } else {
+    TRY[k] = (TRY[k] || 0) + 1;
+    beep(240, 0.14);
+    var m = $("rm"); m.textContent = WR[TRY[k] % WR.length] + (TRY[k] >= 3 ? "\n💡 Hint: " + RID[k][2] : "");
+    m.classList.remove("shake"); void m.offsetWidth; m.classList.add("shake"); $("ra").value = "";
+  }
+}
+$("rb").onclick = checkRid;
+$("ra").addEventListener("keydown", function(e){ if (e.key === "Enter") checkRid(); });
+function renderClues(force){
+  var dl = getDaysLeft();
+  if (isNaN(dl)) return;
+  var bonus = sessionBonus ? 1 : 0;
+  var N = CLUES.length, idx = Math.min(N - dl + bonus, N - 1);
+  if (!force && idx === lastIdx) return;
+  lastIdx = idx;
+  drawSlots(-1);
   var th = "", first = "";
   for (var i = 0; i < N; i++){
     var d = new Date((UNLOCK_DAY - N + i) * 86400000), lab = MON[d.getUTCMonth()] + " " + d.getUTCDate();
@@ -255,17 +522,33 @@ function renderClues(){
   $("tiles").innerHTML = th;
   Array.prototype.forEach.call($("tiles").children, function(el){
     el.onclick = function(){ var i = +el.getAttribute("data-i");
-      if (i <= lastIdx && i >= 0) typeText(CLUES[i]); else typeText("🔒 यो clue " + el.getAttribute("data-l") + " मा खुल्छ। अहिले peek गर्न मिल्दैन 😜"); };
+      if (i <= lastIdx && i >= 0){ beep(587.33, 0.08); showClue(i); }
+      else { beep(260, 0.08); highlightTile(-1); typeText("🔒 यो clue " + el.getAttribute("data-l") + " मा खुल्छ। अहिले peek गर्न मिल्दैन 😜"); $("rid").classList.add("hidden"); $("mem").innerHTML = ""; sel = -1; } };
   });
-  if (idx < 0){ typeText("🔒 Clue calendar " + first + " बाट सुरु हुन्छ। त्यसपछि रोज एक पटक आऊ 💖"); $("cstreak").textContent = ""; }
-  else { typeText(CLUES[idx]); var st = seenStreak(npDay(clockNow())); $("cstreak").textContent = st >= 2 ? "🔥 " + st + " दिन लगातार!" : "आजको clue खुल्यो ✅ भोलि फेरि आऊ"; }
+  if (idx < 0){ typeText("🔒 Clue calendar " + first + " बाट सुरु हुन्छ। त्यसपछि रोज एक पटक आऊ 💖"); $("cstreak").textContent = ""; $("rid").classList.add("hidden"); }
+  else {
+    showClue(idx);
+    var nowMs = clockNow() || Date.now();
+    var st = seenStreak(npDay(nowMs));
+    var streakTxt = st >= 2 ? (st >= 7 ? "🏅 " : "🔥 ") + st + " दिन लगातार!" : "आजको clue खुल्यो ✅ भोलि फेरि आऊ";
+    $("cstreak").textContent = sessionBonus ? streakTxt + " · ⚡ +1 Day Sneak Peek!" : streakTxt;
+  }
 }
 
 // Lock + countdown
 var timer = null;
+function openBirthdayScreen(){
+  show("s1");
+  birthdayMode = true;
+  noteStep = 0;
+  if (bgmOn){
+    $("bgmbtn").textContent = "🎂 Happy Birthday: ON";
+    if (!mp3Music){ clearTimeout(bgmTimer); scheduleNextBgm(); }
+  }
+}
 function tick(){
   var open = (location.hash === "#preview") || (clockNow() !== null && clockNow() >= UNLOCK);
-  if (open){ if (timer) clearInterval(timer); if (!$("locked").classList.contains("hidden")) show("s1"); return true; }
+  if (open){ if (timer) clearInterval(timer); if (!$("locked").classList.contains("hidden")) openBirthdayScreen(); return true; }
   var now = clockNow();
   if (now === null){ $("count").innerHTML = "<p style=\"font-size:14px\">⏳ समय जाँच गर्दै… (इन्टरनेट चाहिन्छ)</p>"; return false; }
   var s = Math.floor((UNLOCK - now) / 1000);
@@ -274,12 +557,19 @@ function tick(){
     return "<div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>"; }).join("");
   $("count").classList.toggle("pulse", s < 86400);
   $("lastday").classList.toggle("hidden", s >= 86400);
-  renderClues();
+  var hr = new Date(now + 20700000).getUTCHours();
+  $("greet").textContent = (hr < 5 ? "शुभ रात्रि 🌙" : hr < 12 ? "शुभ प्रभात ☀️" : hr < 17 ? "शुभ दिउँसो 🌤️" : "शुभ साँझ 🌆") + ", " + HER_NAME;
+  renderClues(false);
   return false;
 }
-if (tick()) show("s1"); else { show("locked"); timer = setInterval(tick, 1000); }
+if (tick()) openBirthdayScreen(); else { show("locked"); timer = setInterval(tick, 1000); }
 
-// Guess game: playful and random. Nothing here confirms, denies or hints at anything about the real gift.
+// Easter eggs: tap the 🎁 seven times, or type "i love you" in the guess box
+var taps = 0;
+function egg(){ $("egg").textContent = "💌 Secret unlocked: Pranab ले भन्यो… तिमी नै मेरो सबैभन्दा राम्रो gift हौ 🥹"; $("egg").classList.remove("hidden"); chimeWin(); confetti(60); }
+$("gift").onclick = function(){ beep(500 + taps * 60, 0.07); if (++taps === 7) egg(); };
+
+// Guess game (keeps the real gift completely unguessable)
 var GR = {
   cold:["Not even close 🥶","Antarctica जत्तिकै टाढा 🧊","पानी पनि यो भन्दा तातो हुन्छ 😂","Nope! अर्को try गर 😜","Universe ले हाँस्दै टाउको हल्लायो 🙃"],
   cool:["अलिअलि… चिसै छ 🌬️","Hmm, cold-ish 😅","नजिक छैन, तर टाढा पनि छैन 🤔","Universe ले भन्यो: 'हम्म… रोचक!' 🧐"],
@@ -314,17 +604,19 @@ function pick(a){ var m, n = 0; do { m = a[Math.floor(Math.random() * a.length)]
 function guess(){
   var v = $("gin").value.trim(); if (!v){ $("gin").focus(); return; }
   var t = v.toLowerCase(), r = ghash(t) % 10;
+  if (t.replace(/\s/g, "") === "iloveyou"){ egg(); $("gin").value = ""; return; }
   var lv = r < 4 ? "cold" : r < 7 ? "cool" : r < 9 ? "warm" : "hot", msg = null;
   for (var i = 0; i < RULES.length && !msg; i++){
     if (RULES[i].w.some(function(w){ return t.indexOf(w) > -1; })){ msg = pick(RULES[i].a); lv = RULES[i].lv; }
   }
   if (!msg) msg = pick(GR[lv]);
   gcount++;
+  beep(lv === "hot" ? 880 : lv === "warm" ? 659 : 440, 0.12);
   $("gres").textContent = msg;
   $("mk").style.left = Math.max(4, Math.min(96, GP[lv] + (Math.random() * 10 - 5))) + "%";
   var g = $("gres"); g.classList.remove("shake"); void g.offsetWidth; if (lv === "hot") g.classList.add("shake");
   hist.unshift(v + " " + EMO[lv]); hist = hist.slice(0, 8);
-  $("ghist").innerHTML = hist.map(function(h){ return '<span class="chip"></span>'; }).join("");
+  $("ghist").innerHTML = hist.map(function(){ return '<span class="chip"></span>'; }).join("");
   Array.prototype.forEach.call($("ghist").children, function(el, k){ el.textContent = hist[k]; });
   $("gcnt").textContent = "Guess #" + gcount + (gcount >= 7 ? " · Universe: countdown कुर, guess नगर 😜" : "");
   $("gin").value = ""; $("gin").focus();
@@ -332,22 +624,111 @@ function guess(){
 $("gbtn").onclick = guess;
 $("gin").addEventListener("keydown", function(e){ if (e.key === "Enter") guess(); });
 
+// Heart catching game (20 seconds; 25+ score unlocks +1 day sneak peek for this session!)
+var EXTRA_NOTES = [
+  "💌 Bonus Note: तिमी हाँस्दा मेरो पूरै दिन उज्यालो हुन्छ 🥰",
+  "💌 Bonus Note: Pranab ले तिम्रो लागि यो भन्दा अझ ठूलो surprise राखेको छ 🤫",
+  "💌 Bonus Note: You are my favorite person in the whole universe 💖"
+];
+function heartGame(){
+  var c = $("hg"), x = c.getContext("2d"), W = c.width, H = c.height, bx = W / 2;
+  var hs = [], pops = [], sc = 0, combo = 0, t0 = performance.now(), last = t0, sp = 0;
+  $("hstart").disabled = true;
+  function moveBasket(e){
+    var r = c.getBoundingClientRect();
+    bx = Math.max(22, Math.min(W - 22, (e.clientX - r.left) * W / r.width));
+  }
+  c.onpointerdown = moveBasket;
+  c.onpointermove = moveBasket;
+  (function f(t){
+    var dt = Math.min(t - last, 50); last = t; sp += dt;
+    if (sp > 480){
+      sp = 0;
+      var roll = Math.random();
+      var kind = roll < 0.2 ? "bad" : roll > 0.84 ? "gold" : "good";
+      hs.push({x:18 + Math.random() * (W - 36), y:-12, v:1.55 + Math.random() * 1.5, k:kind});
+    }
+    x.clearRect(0, 0, W, H); x.font = "22px serif"; x.textAlign = "center";
+    hs = hs.filter(function(h){
+      h.y += h.v * dt / 16;
+      x.fillText(h.k === "bad" ? "💔" : h.k === "gold" ? "💝" : "💖", h.x, h.y);
+      if (h.y > H - 30 && h.y < H - 4 && Math.abs(h.x - bx) < 30){
+        if (h.k === "bad"){
+          sc = Math.max(0, sc - 2); combo = 0; beep(200, 0.14);
+          pops.push({x:h.x, y:H - 36, t:"-2", col:"#ef4444", a:1});
+        } else {
+          combo++;
+          var pts = (h.k === "gold" ? 3 : 1) + (combo >= 5 ? 1 : 0);
+          sc += pts; beep(h.k === "gold" ? 987.77 : 659.25 + Math.min(combo, 8) * 30, 0.08);
+          pops.push({x:h.x, y:H - 36, t:"+" + pts + (combo >= 5 ? " 🔥" : ""), col:"#e60073", a:1});
+        }
+        return false;
+      }
+      if (h.y >= H + 20){ if (h.k !== "bad") combo = 0; return false; }
+      return true;
+    });
+    pops = pops.filter(function(p){
+      p.y -= 0.7; p.a -= 0.025;
+      x.save(); x.globalAlpha = Math.max(0, p.a); x.font = "bold 14px sans-serif"; x.fillStyle = p.col;
+      x.fillText(p.t, p.x, p.y); x.restore();
+      return p.a > 0;
+    });
+    x.font = "26px serif"; x.fillText("🧺", bx, H - 6);
+    x.textAlign = "left"; x.font = "bold 14px sans-serif"; x.fillStyle = "#e60073";
+    var left = Math.max(0, 20 - (t - t0) / 1000);
+    x.fillText("💖 " + sc + "/25" + (combo >= 3 ? " (" + combo + "x)" : ""), 10, 20);
+    x.textAlign = "right";
+    x.fillText("⏱ " + Math.ceil(left) + "s", W - 10, 20);
+
+    if (left > 0) requestAnimationFrame(f);
+    else {
+      var hi = 0;
+      try { hi = +localStorage.getItem("niru_hi") || 0; if (sc > hi){ hi = sc; localStorage.setItem("niru_hi", hi); } } catch (e) { hi = Math.max(hi, sc); }
+      var rewardMsg = "";
+      if (sc >= 25){
+        chimeWin(); confetti(120);
+        var dl = getDaysLeft();
+        var canAdvance = !sessionBonus && (CLUES.length - dl) < (CLUES.length - 1);
+        if (canAdvance){
+          sessionBonus = true;
+          renderClues(true);
+          rewardMsg = "\n🎉 25+ SCORE! भोलिको clue (+1 day sneak peek) अहिलेको लागि खुल्यो! 🔓✨";
+          if ($("clues")) $("clues").scrollIntoView({behavior:"smooth", block:"center"});
+        } else {
+          var note = EXTRA_NOTES[Math.floor(Math.random() * EXTRA_NOTES.length)];
+          rewardMsg = "\n🏆 25+ PRO SCORE! " + note;
+        }
+      } else {
+        rewardMsg = "\n💡 भोलिको clue आजै खोल्न 25+ score ल्याऊ!";
+      }
+      $("hs").textContent = "Score: " + sc + " · Best: " + hi + rewardMsg;
+      $("hstart").disabled = false; $("hstart").textContent = "फेरि खेल ▶";
+    }
+  })(t0);
+}
+$("hstart").onclick = heartGame;
+try { var hb0 = +localStorage.getItem("niru_hi") || 0; if (hb0) $("hs").textContent = "Best: " + hb0; } catch (e) {}
+
 // Step 1: blow the candle, then wish
+var savedWish = "";
 $("flame").onclick = function(){
   this.textContent = "💨"; this.style.animation = "none";
-  sparkle(60);
+  startBgm(true);
+  chimeWin(); confetti(60);
   setTimeout(function(){ $("candle").classList.add("hidden"); $("wishbox").classList.remove("hidden"); $("wish").focus(); }, 900);
 };
 function manifest(){
   var v = $("wish").value.trim();
   if (!v){ $("wish").focus(); return; }
+  savedWish = v;
+  beep(523.25, 0.14);
   $("echo").textContent = "“" + v + "”";
   show("send");
   var msgs = ["Universe लाई सम्पर्क गर्दै…","तिम्रो wish पढ्दै…","Pranab लाई सोध्दै… 👀","Magic थप्दै ✨","जवाफ आउँदैछ…"];
   var i = 0; $("barfill").style.width = "0";
   setTimeout(function(){ $("barfill").style.width = "100%"; }, 50);
-  var mt = setInterval(function(){ i++; if (i < msgs.length) $("sendmsg").textContent = msgs[i]; }, 700);
-  setTimeout(function(){ clearInterval(mt); show("s2"); }, 3600);
+  var mt = setInterval(function(){ i++; if (i < msgs.length){ $("sendmsg").textContent = msgs[i]; beep(440 + i * 65, 0.08); } }, 700);
+  setTimeout(function(){ clearInterval(mt); chimeWin(); show("s2"); }, 3600);
 }
 $("go").onclick = manifest;
 $("wish").addEventListener("keydown", function(e){ if (e.key === "Enter") manifest(); });
@@ -358,9 +739,10 @@ var dodges = 0, yesScale = 1, lastDodge = 0;
 function dodge(e){
   if (e){ e.preventDefault(); e.stopPropagation(); }
   var b = $("no"), tnow = performance.now();
-  if (tnow - lastDodge < 250) return; // one approach = one dodge (hover/touch/click fire several events)
+  if (tnow - lastDodge < 250) return;
   lastDodge = tnow;
   dodges++;
+  beep(330 + dodges * 25, 0.07);
   if (dodges >= 10){ b.style.display = "none"; $("taunt").textContent = "No ले resign दियो 😂 अब Yes मात्र बाँकी छ!"; $("yes").style.transform = "scale(2)"; return; }
   b.style.position = "fixed"; b.style.zIndex = 10;
   var w = b.offsetWidth, h = b.offsetHeight;
@@ -372,44 +754,123 @@ function dodge(e){
 }
 ["mouseover","pointerenter","touchstart","pointerdown","click","focus"].forEach(function(ev){ $("no").addEventListener(ev, dodge, {passive:false}); });
 
-$("yes").onclick = function(){ show("s3"); confetti(120); setupScratch(); };
+// The final reveal screen is stored encoded, so it can't be read in view-source before this moment.
+var S3 = "PHAgY2xhc3M9ImJpZyI+8J+OiTwvcD4KPGgxPldpc2ggZ3JhbnRlZCEg8J+SljwvaDE+CjxwIHN0eWxlPSJmb250LXNpemU6MTZweCI+UHJhbmFiIOCkpCDgpIbgpK/gpYsg4KSo4KWI4oCmIOCkpOCksCBnaWZ0IOCkr+CkpOCkv+CkruCliCDgpLjgpJXgpL/gpIHgpKbgpYjgpKjgpaQK4KSk4KS/4KSu4KWN4KSw4KWLIGJvYXJkaW5nIHBhc3Mg4KSk4KSv4KS+4KSwIOCkm+ClpCBTY3JhdGNoIOCkl+CksCE8L3A+CjxkaXYgY2xhc3M9InBhc3MiPgo8ZGl2IGNsYXNzPSJ0b3AiPjxzcGFuPkJPQVJESU5HIFBBU1M8L3NwYW4+PHNwYW4+4pyIPC9zcGFuPjwvZGl2Pgo8ZGl2IGNsYXNzPSJuYW1lIiBpZD0icG5hbWUiPk5JUlU8L2Rpdj4KPGRpdiBzdHlsZT0iZm9udC1zaXplOjEzcHg7Y29sb3I6dmFyKC0tc3ViKSI+RlJPTTogTkVQQUwg8J+Hs/Cfh7UgJm5ic3A7IFRPOiA/Pz88L2Rpdj4KPGRpdiBjbGFzcz0ic2NyYXRjaCIgaWQ9InNjcmF0Y2giPgo8ZGl2IGNsYXNzPSJ1bmRlciI+PGI+VklFVE5BTSDwn4e78J+HszwvYj48c3BhbiBzdHlsZT0iZm9udC1zaXplOjE0cHgiPjI1IERlY2VtYmVyIMK3IFNlYXQ6IFByYW5hYiBrbyDgpJvgpYfgpIngpK7gpL4g8J+YmDwvc3Bhbj48L2Rpdj4KPGNhbnZhcyBpZD0ic2MiPjwvY2FudmFzPgo8L2Rpdj4KPGRpdiBjbGFzcz0iYmMiPjwvZGl2Pgo8L2Rpdj4KPGRpdiBpZD0iYWZ0ZXIiIGNsYXNzPSJoaWRkZW4iPgo8cCBpZD0ibGluZXMiIHN0eWxlPSJtaW4taGVpZ2h0OjVlbSI+PC9wPgo8cCBzdHlsZT0iZm9udC1zaXplOjE0cHg7bWFyZ2luOjhweCAwIDAiPuKciO+4jyDgpIngpKHgpL7gpKjgpK7gpL4g4KSs4KS+4KSB4KSV4KWAIOCkuOCkruCkrzwvcD4KPGRpdiBjbGFzcz0iY291bnQiIGlkPSJkYyI+PC9kaXY+Cjx2aWRlbyBpZD0idm0iIGNsYXNzPSJoaWRkZW4iIGNvbnRyb2xzIHBsYXlzaW5saW5lPjwvdmlkZW8+CjwvZGl2Pg==";
+function dec(b){ return new TextDecoder().decode(Uint8Array.from(atob(b), function(c){ return c.charCodeAt(0); })); }
+$("yes").onclick = function(){
+  $("s3").innerHTML = dec(S3); show("s3");
+  if (HER_NAME) $("pname").textContent = HER_NAME.toUpperCase();
+  startBgm(true);
+  chimeWin(); confetti(120); setupScratch();
+};
 
-// Step 3: scratch card
+// Step 3: rose-gold scratch card, then staged reveal + keepsake PNG download
+function typeLines(arr, el){
+  var i = 0; el.textContent = "";
+  (function next(){
+    if (i >= arr.length) return;
+    var d = document.createElement("div"); el.appendChild(d);
+    var ch = Array.from(arr[i]), j = 0;
+    var t = setInterval(function(){ d.textContent = ch.slice(0, ++j).join(""); if (j >= ch.length){ clearInterval(t); i++; setTimeout(next, 500); } }, 40);
+  })();
+}
+function dcTick(){
+  var now = clockNow(); if (now === null) now = Date.now();
+  var s = Math.floor((DEPART - now) / 1000), el = $("dc");
+  if (s <= 0){ el.innerHTML = "<p>✈️ उडानको दिन आइपुग्यो!</p>"; return; }
+  var d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60);
+  el.innerHTML = [[d,"days"],[h,"hours"],[m,"mins"]].map(function(p){ return "<div><b>" + p[0] + "</b><span>" + p[1] + "</span></div>"; }).join("");
+}
+function saveKeepsake(){
+  var cv = document.createElement("canvas");
+  cv.width = 900; cv.height = 520;
+  var ctx = cv.getContext("2d");
+  var bg = ctx.createLinearGradient(0,0,900,520);
+  bg.addColorStop(0,"#ffe4e6"); bg.addColorStop(1,"#fbcfe8");
+  ctx.fillStyle = bg; ctx.fillRect(0,0,900,520);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.beginPath(); ctx.roundRect(40,40,820,440,28); ctx.fill();
+  ctx.strokeStyle = "#e60073"; ctx.lineWidth = 4; ctx.setLineDash([12,8]);
+  ctx.beginPath(); ctx.roundRect(56,56,788,408,20); ctx.stroke();
+  ctx.setLineDash([]);
+
+  ctx.fillStyle = "#e60073"; ctx.font = "bold 20px sans-serif";
+  ctx.fillText("BOARDING PASS  ·  HAPPY BIRTHDAY", 90, 108);
+
+  ctx.fillStyle = "#4a0033"; ctx.font = "bold 40px Georgia, serif";
+  ctx.fillText("Happy Birthday, " + (HER_NAME || "Niru") + "! 🎂", 90, 168);
+
+  ctx.fillStyle = "#6b3a58"; ctx.font = "22px sans-serif";
+  ctx.fillText("FROM: NEPAL 🇳🇵   →   TO: VIETNAM 🇻🇳", 90, 224);
+  ctx.fillText("25 DECEMBER   ·   SEAT: PRANAB KO छेउमा 😘", 90, 264);
+
+  if (savedWish){
+    ctx.fillStyle = "#fde2ec";
+    ctx.beginPath(); ctx.roundRect(90,300,720,62,14); ctx.fill();
+    ctx.fillStyle = "#4a0033"; ctx.font = "italic 21px Georgia, serif";
+    ctx.fillText("Birthday Wish: “" + savedWish.slice(0,55) + "”", 112, 338);
+  }
+
+  ctx.fillStyle = "#e60073"; ctx.font = "bold 22px sans-serif";
+  ctx.fillText("Forever yours, Pranab 💖", 90, 422);
+
+  var a = document.createElement("a");
+  a.download = "Niru-Birthday-Pass.png";
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+function reveal(){
+  var af = $("after");
+  af.classList.remove("hidden");
+  var btn = document.createElement("button");
+  btn.type = "button"; btn.textContent = "Save Boarding Pass 📸";
+  btn.onclick = saveKeepsake;
+  af.appendChild(btn);
+  chimeWin(); confetti(200);
+  typeLines(LINES, $("lines"));
+  dcTick(); setInterval(dcTick, 30000);
+  if (VOICE){ var v = $("vm"); v.onloadeddata = function(){ v.classList.remove("hidden"); }; v.src = VOICE; }
+}
 function setupScratch(){
   var box = $("scratch"), c = $("sc"), r = box.getBoundingClientRect();
   c.width = Math.round(r.width); c.height = Math.round(r.height);
   var x = c.getContext("2d");
   var g = x.createLinearGradient(0,0,c.width,c.height);
-  g.addColorStop(0,"#c9ced6"); g.addColorStop(.5,"#eef0f3"); g.addColorStop(1,"#b6bcc6");
+  g.addColorStop(0,"#f43f5e"); g.addColorStop(.5,"#fda4af"); g.addColorStop(1,"#e11d48");
   x.fillStyle = g; x.fillRect(0,0,c.width,c.height);
-  x.fillStyle = "#6b7280"; x.font = "bold 16px Roboto, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillText("✨ यहाँ scratch गर ✨", c.width/2, c.height/2);
+  x.fillStyle = "rgba(255,255,255,.35)";
+  for (var i = 0; i < 28; i++){
+    x.beginPath(); x.arc(Math.random()*c.width, Math.random()*c.height, 1.5 + Math.random()*2, 0, 7); x.fill();
+  }
+  x.fillStyle = "#ffffff"; x.font = "bold 16px Roboto, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillText("✨ यहाँ औंलाले scratch गर ✨", c.width/2, c.height/2);
   var down = false, moves = 0, done = false;
   function scratch(e){
     if (!down || done) return;
     var b = c.getBoundingClientRect();
     var px = (e.clientX - b.left) * c.width / b.width, py = (e.clientY - b.top) * c.height / b.height;
     x.globalCompositeOperation = "destination-out";
-    x.beginPath(); x.arc(px, py, 20, 0, 7); x.fill();
+    x.beginPath(); x.arc(px, py, 22, 0, 7); x.fill();
     if (++moves % 8 === 0) check();
   }
   function check(){
     var d = x.getImageData(0,0,c.width,c.height).data, clear = 0, n = 0;
     for (var i = 3; i < d.length; i += 64){ n++; if (d[i] === 0) clear++; }
-    if (clear / n > 0.5){ done = true; c.style.transition = "opacity .6s"; c.style.opacity = "0";
+    if (clear / n > 0.45){ done = true; c.style.transition = "opacity .6s"; c.style.opacity = "0";
       setTimeout(function(){ c.style.display = "none"; }, 650);
-      $("after").classList.remove("hidden"); confetti(200); }
+      reveal(); }
   }
   c.onpointerdown = function(e){ down = true; try{ c.setPointerCapture(e.pointerId); }catch(_){} scratch(e); };
   c.onpointermove = scratch;
   c.onpointerup = c.onpointercancel = function(){ down = false; };
 }
 
-// Confetti / sparkles
+// Confetti
 function confetti(n){
   var c = $("fx"), x = c.getContext("2d");
   c.width = window.innerWidth; c.height = window.innerHeight;
-  var cols = ["#f94144","#f3722c","#f9c74f","#90be6d","#577590","#43aa8b","#9b5de5"], ps = [];
+  var cols = ["#f94144","#f3722c","#f9c74f","#90be6d","#577590","#43aa8b","#9b5de5","#ff5c9a"], ps = [];
   for (var i = 0; i < n; i++) ps.push({x:Math.random()*c.width, y:-20-Math.random()*c.height*0.6, r:4+Math.random()*6,
     vx:-1.5+Math.random()*3, vy:2+Math.random()*4, col:cols[i%cols.length], rot:Math.random()*6});
   var t0 = Date.now();
@@ -420,7 +881,15 @@ function confetti(n){
     if (Date.now() - t0 < 4500) requestAnimationFrame(frame); else x.clearRect(0,0,c.width,c.height);
   })();
 }
-function sparkle(n){ confetti(n); }
+
+// Add-to-home-screen support
+try {
+  var man = {name:"Happy Birthday Niru", short_name:"Niru 🎂", start_url:location.pathname, display:"standalone", background_color:"#ffdde1", theme_color:"#e60073",
+    icons:[{src:"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎂%3C/text%3E%3C/svg%3E", sizes:"any", type:"image/svg+xml"}]};
+  var ml = document.createElement("link"); ml.rel = "manifest";
+  ml.href = URL.createObjectURL(new Blob([JSON.stringify(man)], {type:"application/manifest+json"}));
+  document.head.appendChild(ml);
+} catch (e) {}
 </script>
 </body>
 </html>
